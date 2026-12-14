@@ -67,8 +67,11 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem 'factory_bot_rails'
 end
 
 group :development do
   gem 'rubocop', '1.71.2', require: false
 end
+
+gem 'rspec-rails'
