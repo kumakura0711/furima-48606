@@ -76,3 +76,4 @@ group :development do
 end
 
 gem 'rspec-rails'
+gem "active_hash"
