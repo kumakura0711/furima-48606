@@ -130,15 +130,15 @@
       <% if @items.present? %>
         <% @items.each do |item| %>
         <li class='list'>
-        <%= link_to "#" do %>
+        <%= link_to item_path(item) do %>
         <div class='item-img-content'>
           <%= image_tag item.image, class: "item-img" %>
       
 
           <%# 商品購入機能実装後に sold out を表示する %>
-          <div class='sold-out'>
-            <span>Sold Out!!</span>
-          </div>
+          <%# <div class='sold-out'> %>
+          <%#  <span>Sold Out!!</span> %>
+          <%# </div> %>
           <%# //商品購入機能実装後に sold out を表示する %>
 
         </div>
