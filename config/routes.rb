@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   # root "posts#index"
   root to: 'items#index'
 
-  resources :items, only: [:index, :new, :create, :show]
+  resources :items, only: [:index, :new, :create, :show, :destroy]
+  
   
 end

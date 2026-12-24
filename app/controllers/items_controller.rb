@@ -1,5 +1,7 @@
 class ItemsController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
+  before_action :set_item, only: [:show, :destroy]
+  before_action :redirect_unless_owner, only: [:destroy]
 
   def index
     @items = Item.order(created_at: :desc)
@@ -19,10 +21,24 @@ class ItemsController < ApplicationController
   end
 
   def show
-    @item = Item.find(params[:id])
+  end
+
+  def destroy
+    @item.destroy
+    redirect_to root_path, status: :see_other
   end
 
   private
+
+  def set_item
+    @item = Item.find(params[:id])
+  end
+
+  def redirect_unless_owner
+    return if current_user.id == @item.user_id
+
+    redirect_to root_path
+  end
 
   def item_params
     params.require(:item).permit(
